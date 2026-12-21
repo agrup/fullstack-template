@@ -1,0 +1,7 @@
+/* Global styles stay minimal: antd's ConfigProvider theme tokens are the design system. */
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}

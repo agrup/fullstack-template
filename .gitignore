@@ -1,0 +1,33 @@
+# OS / editors
+.DS_Store
+.idea/
+*.swp
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+backend.hcl

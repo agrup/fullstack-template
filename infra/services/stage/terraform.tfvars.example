@@ -1,0 +1,16 @@
+# Copy to stage/terraform.tfvars (gitignored). Used with: terraform workspace select stage
+gcp_project_id = "my-gcp-project"
+gcp_region     = "us-central1"
+
+# Output deployer_service_account_email of infra/global.
+deployer_service_account_email = "myapp-github-deployer@my-gcp-project.iam.gserviceaccount.com"
+
+firebase_project_id = "my-firebase-project"
+allowed_origins     = ["https://stage.example.com"]
+log_level           = "INFO"
+
+max_instance_count  = 1
+deletion_protection = false
+
+# otel_exporter_otlp_endpoint = ""
+# extra_env_vars = { SOME_FLAG = "1" }

@@ -1,0 +1,30 @@
+# Local services for development. The API and the front run on the host (make run / make front),
+# so hot reload works without volume tricks.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432" # override if 5432 is taken: POSTGRES_PORT=5433 make up
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  firebase-auth:
+    build: ./docker/firebase-emulator
+    environment:
+      FIREBASE_PROJECT: demo-myapp
+    ports:
+      - "9099:9099" # Auth emulator
+      - "4000:4000" # Emulator UI
+
+volumes:
+  postgres-data:

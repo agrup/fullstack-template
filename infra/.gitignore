@@ -1,0 +1,21 @@
+# Terraform working dirs and state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+
+# Real values: only the *.example files are committed
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+backend.hcl
+!backend.hcl.example
+
+# Local overrides (scripts/tf.sh bootstrap writes one temporarily)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

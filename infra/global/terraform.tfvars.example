@@ -1,0 +1,21 @@
+# Copy to terraform.tfvars (gitignored). No secrets here: the GitHub token goes in GITHUB_TOKEN.
+gcp_project_id    = "my-gcp-project"
+gcp_region        = "us-central1"
+github_repository = "my-github-org/myapp"
+
+# Must match bucket in backend.hcl.
+terraform_state_bucket_name = "my-gcp-project-tf-state"
+
+# Accounts that must keep read/write access to the state bucket.
+# state_object_admins = ["user:you@example.com"]
+
+# Environment protection rules (reviewers, branch policy, wait timer) need a public repo or a
+# paid GitHub plan; leave false on a private repo on the Free plan (GitHub answers 422).
+# enable_environment_protection = true
+# production_reviewer_ids       = [12345678] # gh api /users/<login> --jq .id
+
+# Optional billing budget with email alerts at 25/50/90/100 %.
+# enable_billing_budget     = true
+# billing_account_id        = "000000-000000-000000"
+# billing_alert_email       = "alerts@example.com"
+# billing_budget_amount_usd = 5

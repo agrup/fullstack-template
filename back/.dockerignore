@@ -1,0 +1,17 @@
+# Only pyproject.toml, uv.lock and src/ are needed in the image.
+.git
+.env
+.env.*
+.venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+tests/
+scripts/
+*.md
+.pre-commit-config.yaml
+Dockerfile
+.dockerignore
