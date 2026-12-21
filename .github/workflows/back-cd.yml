@@ -57,6 +57,9 @@ jobs:
     name: Build, migrate and deploy (${{ needs.resolve.outputs.environment }})
     runs-on: ubuntu-latest
     needs: resolve
+    # Skipped (not failed) until `infra/global` has been applied and created the repo variables:
+    # a fresh repo made from the template has nothing to deploy to yet.
+    if: vars.GCP_PROJECT_ID != ''
     environment: ${{ needs.resolve.outputs.environment }}
     permissions:
       contents: read
